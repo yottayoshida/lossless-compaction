@@ -64,18 +64,20 @@ claude --plugin-dir .
 
 `typecheck:hooks` reads `.claude-plugin/types/claude-code/index.d.ts`, which
 is not in the repository: Claude Code writes it beside the plugin each time
-it loads it from a folder, as above, and names its version on the first
-line. In a fresh clone, `npm ci` and then `npm run typecheck:hooks` is
-enough. Where the file is missing or of another version than the `claude` on
-your `PATH` (or the command in `CLAUDE`), the script starts that Claude Code
-once, for at most a minute, to write it: with only `HOME` and `PATH` of your
-environment, a configuration directory of its own, none of your settings,
-and its updater and traffic other than to a model turned off, so it stops at
-"Not logged in" before any model is asked, and keeps nothing of the session.
-Settings an organization manages are read all the same; if they give Claude
-Code a key, that start sends the one-letter prompt `x`. A type check that
-fails inside `index.d.ts` itself may be a file written partway, or one your
-TypeScript cannot read: delete `.claude-plugin/types/` and run it again.
+it loads it from a folder in a terminal, as above, and names its version on
+the first line. In a fresh clone, `npm ci` and then `npm run typecheck:hooks`
+is enough. Where the file is missing or of another version than the `claude`
+on your `PATH` (or the command in `CLAUDE`), the script starts that Claude
+Code once, for at most a minute, to write it, in a terminal `python3` makes
+for it: with only `HOME` and `PATH` of your environment, a configuration
+directory of its own that says no more than that this folder is trusted, none
+of your settings, and its updater and traffic other than to a model turned
+off. Settings an organization manages are read all the same. It gives Claude
+Code no prompt, and started so with a key in its environment, 2.1.288 and
+2.1.358 sent nothing to a model. What that start keeps is in the temporary
+directory the script names at the end. A type check that fails inside
+`index.d.ts` itself may be a file written partway, or one your TypeScript
+cannot read: delete `.claude-plugin/types/` and run it again.
 
 Run `npm run validate` after a change to `src/` or `hooks/` as well, before CI does. When the hook
 file or anything it imports does not parse, Claude Code still lists the plugin
